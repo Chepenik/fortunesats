@@ -458,8 +458,34 @@ export function FortunePack() {
 
   const fortuneParts = state.step === "fortune" ? parseFortune(state.fortune) : null;
 
+  const srStatus =
+    state.step === "loading"
+      ? "Restoring your pack…"
+      : state.step === "creating"
+      ? "Preparing the pack…"
+      : state.step === "awaiting-payment"
+      ? "Awaiting on-chain payment. Scan the QR code or copy the Bitcoin address."
+      : state.step === "verifying"
+      ? "Verifying transaction…"
+      : state.step === "celebration"
+      ? "Payment verified. Your fortune pack is unlocked."
+      : state.step === "paid"
+      ? `${state.fortunesRemaining} fortunes remaining in your pack.`
+      : state.step === "revealing"
+      ? "Revealing your fortune…"
+      : state.step === "fortune"
+      ? `${RARITY_CONFIG[state.rarity].label} fortune: ${state.fortune}`
+      : state.step === "depleted"
+      ? "All 100 fortunes revealed. The ritual is complete."
+      : state.step === "error"
+      ? `Error: ${state.message}`
+      : "";
+
   return (
     <div className="w-full">
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
+        {srStatus}
+      </div>
       <AnimatePresence mode="wait">
         {/* ────────────────── IDLE ────────────────── */}
         {state.step === "idle" && (
