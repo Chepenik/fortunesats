@@ -76,7 +76,7 @@ export default function Home() {
             <div className="h-px w-8 bg-gradient-to-l from-transparent to-gold/20" />
           </div>
 
-          <div className="text-6xl drop-shadow-[0_0_20px_rgba(212,162,87,0.15)]">
+          <div className="text-6xl drop-shadow-[0_0_20px_rgba(212,162,87,0.15)]" aria-hidden="true">
             🥠
           </div>
 
