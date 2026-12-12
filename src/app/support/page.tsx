@@ -1,6 +1,16 @@
 import { SupportView } from "@/components/support-view";
+import { serializeJsonLd } from "@/lib/og";
 
 import type { Metadata } from "next";
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Fortune Sats", item: "https://fortunesats.com" },
+    { "@type": "ListItem", position: 2, name: "Fund the Oracle", item: "https://fortunesats.com/support" },
+  ],
+};
 
 export const metadata: Metadata = {
   title: "Fund the Oracle - Donate Bitcoin to Fortune Sats",
@@ -25,6 +35,10 @@ export const metadata: Metadata = {
 export default function SupportPage() {
   return (
     <main className="relative flex-1 flex flex-col items-center px-6 py-16 overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
+      />
       {/* Ambient glows */}
       <div className="pointer-events-none absolute inset-0 flex flex-col">
         <div className="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full bg-lacquer/[0.04] blur-[120px]" />
