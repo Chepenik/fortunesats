@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { fortunes } from "@/lib/fortunes";
 import { encodeFortuneSlug } from "@/lib/og";
+import { getFlags } from "@/lib/flags";
 
 const BASE = "https://fortunesats.com";
 
@@ -10,11 +11,15 @@ const FORTUNE_POOL_LAST_MODIFIED = new Date("2026-05-11");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
+  const { leaderboardEnabled } = getFlags();
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: BASE, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
     { url: `${BASE}/collection`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${BASE}/leaderboard`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
+    // Hidden from nav when the flag is off, so keep it out of the sitemap too.
+    ...(leaderboardEnabled
+      ? [{ url: `${BASE}/leaderboard`, lastModified: now, changeFrequency: "daily" as const, priority: 0.7 }]
+      : []),
     { url: `${BASE}/support`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: `${BASE}/pack`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
   ];
