@@ -217,8 +217,26 @@ function FortuneSuccessInner() {
     : null;
   const fortuneParts = state.step === "fortune" ? parseFortune(state.fortune) : null;
 
+  const srStatus =
+    state.step === "verifying"
+      ? "Verifying payment…"
+      : state.step === "delivering"
+      ? (state.attempt ?? 1) > 1
+        ? `Retrying… attempt ${state.attempt} of ${MAX_DELIVER_RETRIES}`
+        : "Consulting the oracle…"
+      : state.step === "revealing" || state.step === "rarity-reveal"
+      ? "Revealing your fortune…"
+      : state.step === "fortune"
+      ? `${RARITY_CONFIG[state.rarity].label} fortune: ${state.fortune}`
+      : state.step === "error"
+      ? `Error: ${state.message}`
+      : "";
+
   return (
     <main className="relative flex-1 flex flex-col items-center justify-center px-6 py-12 overflow-hidden">
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
+        {srStatus}
+      </div>
       {/* Ambient glows */}
       <div className="pointer-events-none absolute inset-0 z-[1] flex flex-col">
         <div className="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full bg-lacquer/[0.04] blur-[120px]" />
@@ -264,7 +282,7 @@ function FortuneSuccessInner() {
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 className="h-10 w-10 rounded-full bg-cyan/10 border border-cyan/20 flex items-center justify-center"
               >
-                <svg className="h-5 w-5 text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <svg className="h-5 w-5 text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
               </motion.div>
               <div className="text-center space-y-1.5">
                 <p className="text-sm font-medium text-foreground/90">Payment received</p>
