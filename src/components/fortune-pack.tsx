@@ -813,9 +813,9 @@ export function FortunePack() {
                   transition={{ delay: 0.4, duration: 0.5, ease }}
                   className="space-y-3"
                 >
-                  <h3 className="text-xl font-semibold text-foreground/90">
+                  <h2 className="text-xl font-semibold text-foreground/90">
                     Payment verified
-                  </h3>
+                  </h2>
                   <div className="dragon-line w-24 mx-auto" />
                 </motion.div>
 
@@ -1208,9 +1208,9 @@ export function FortunePack() {
           <motion.div key="depleted" {...fadeUp} className="space-y-6">
             <div className="jade-surface rounded-2xl p-8 text-center space-y-4 ornamental-border">
               <div className="text-4xl">✨</div>
-              <h3 className="text-lg font-medium text-foreground/80">
+              <h2 className="text-lg font-medium text-foreground/80">
                 All 100 fortunes revealed
-              </h3>
+              </h2>
               <p className="text-sm text-muted-foreground/50 leading-relaxed">
                 You&apos;ve opened every fortune in this pack.
                 <br />
