@@ -234,7 +234,7 @@ export function FortuneMachine({ freePromo = false }: { freePromo?: boolean }) {
                 <div className="flex items-center gap-3">
                   <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gold/8 to-transparent" />
                   <div className="flex items-center gap-1.5">
-                    <span className="text-sm">🔥</span>
+                    <span className="text-sm" aria-hidden="true">🔥</span>
                     <span className="font-mono text-xs text-ember/70 font-medium">
                       {streak.current}-day streak
                     </span>
@@ -414,6 +414,7 @@ export function FortuneMachine({ freePromo = false }: { freePromo?: boolean }) {
                   animate={{ opacity: 1, scale: 1, rotate: 0 }}
                   transition={{ delay: 0.2, duration: 0.5, ease }}
                   className="text-2xl drop-shadow-[0_0_12px_rgba(212,162,87,0.3)]"
+                  aria-hidden="true"
                 >
                   🥠
                 </motion.div>
@@ -478,7 +479,7 @@ export function FortuneMachine({ freePromo = false }: { freePromo?: boolean }) {
                     className="flex items-center justify-center gap-2"
                   >
                     <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ember/[0.08] border border-ember/15">
-                      <span className="text-sm">🔥</span>
+                      <span className="text-sm" aria-hidden="true">🔥</span>
                       <span className="font-mono text-xs text-ember/80 font-medium">
                         {streak.current}-day streak
                       </span>
