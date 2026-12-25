@@ -458,8 +458,34 @@ export function FortunePack() {
 
   const fortuneParts = state.step === "fortune" ? parseFortune(state.fortune) : null;
 
+  const srStatus =
+    state.step === "loading"
+      ? "Restoring your pack…"
+      : state.step === "creating"
+      ? "Preparing the Fortune Pack order…"
+      : state.step === "awaiting-payment"
+      ? "Awaiting on-chain payment. Send Bitcoin to the displayed address, then paste your transaction ID."
+      : state.step === "verifying"
+      ? "Verifying transaction…"
+      : state.step === "celebration"
+      ? "Payment verified. Your Fortune Pack is unlocked."
+      : state.step === "paid"
+      ? `${state.fortunesRemaining} of ${state.fortunesTotal} fortunes remaining in your pack.`
+      : state.step === "revealing"
+      ? "Opening the next fortune…"
+      : state.step === "fortune"
+      ? `${RARITY_CONFIG[state.rarity].label} fortune: ${state.fortune}`
+      : state.step === "depleted"
+      ? "All 100 fortunes revealed. The ritual is complete."
+      : state.step === "error"
+      ? `Error: ${state.message}`
+      : "";
+
   return (
     <div className="w-full">
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
+        {srStatus}
+      </div>
       <AnimatePresence mode="wait">
         {/* ────────────────── IDLE ────────────────── */}
         {state.step === "idle" && (
@@ -705,7 +731,7 @@ export function FortunePack() {
                   placeholder="e.g. a1b2c3d4e5f6..."
                   spellCheck={false}
                   autoComplete="off"
-                  className="w-full h-10 px-3 rounded-lg bg-[#0c0a0e] border border-gold/10 focus:border-gold/30 focus:outline-none font-mono text-[11px] text-foreground/70 placeholder:text-gold/15 transition-colors"
+                  className="w-full h-10 px-3 rounded-lg bg-[#0c0a0e] border border-gold/10 focus:border-gold/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 font-mono text-[11px] text-foreground/70 placeholder:text-gold/15 transition-colors"
                 />
                 {txidError && (
                   <div className="space-y-1">
@@ -813,9 +839,9 @@ export function FortunePack() {
                   transition={{ delay: 0.4, duration: 0.5, ease }}
                   className="space-y-3"
                 >
-                  <h3 className="text-xl font-semibold text-foreground/90">
+                  <h2 className="text-xl font-semibold text-foreground/90">
                     Payment verified
-                  </h3>
+                  </h2>
                   <div className="dragon-line w-24 mx-auto" />
                 </motion.div>
 
@@ -917,7 +943,14 @@ export function FortunePack() {
                   fortunes remaining
                 </div>
 
-                <div className="mt-4 mx-auto w-56 h-1.5 rounded-full bg-gold/5 overflow-hidden">
+                <div
+                  role="progressbar"
+                  aria-label="Fortunes remaining"
+                  aria-valuenow={state.fortunesRemaining}
+                  aria-valuemin={0}
+                  aria-valuemax={state.fortunesTotal}
+                  className="mt-4 mx-auto w-56 h-1.5 rounded-full bg-gold/5 overflow-hidden"
+                >
                   <motion.div
                     className="h-full rounded-full bg-gradient-to-r from-lacquer/60 via-gold/40 to-gold/60"
                     animate={{
@@ -1094,7 +1127,14 @@ export function FortunePack() {
 
             {/* Remaining mini-bar */}
             <div className="flex items-center gap-3 px-1">
-              <div className="flex-1 h-1 rounded-full bg-gold/5 overflow-hidden">
+              <div
+                role="progressbar"
+                aria-label="Fortunes remaining"
+                aria-valuenow={state.fortunesRemaining}
+                aria-valuemin={0}
+                aria-valuemax={state.fortunesTotal}
+                className="flex-1 h-1 rounded-full bg-gold/5 overflow-hidden"
+              >
                 <motion.div
                   className="h-full rounded-full bg-gradient-to-r from-lacquer/50 to-gold/30"
                   initial={{ width: "100%" }}
@@ -1208,9 +1248,9 @@ export function FortunePack() {
           <motion.div key="depleted" {...fadeUp} className="space-y-6">
             <div className="jade-surface rounded-2xl p-8 text-center space-y-4 ornamental-border">
               <div className="text-4xl">✨</div>
-              <h3 className="text-lg font-medium text-foreground/80">
+              <h2 className="text-lg font-medium text-foreground/80">
                 All 100 fortunes revealed
-              </h3>
+              </h2>
               <p className="text-sm text-muted-foreground/50 leading-relaxed">
                 You&apos;ve opened every fortune in this pack.
                 <br />

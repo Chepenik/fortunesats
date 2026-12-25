@@ -283,7 +283,7 @@ export function FortuneMachine({ freePromo = false }: { freePromo?: boolean }) {
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
               className="h-10 w-10 rounded-full bg-cyan/10 border border-cyan/20 flex items-center justify-center"
             >
-              <svg className="h-5 w-5 text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <svg aria-hidden="true" className="h-5 w-5 text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
             </motion.div>
 
             <div className="text-center space-y-1.5">
@@ -543,6 +543,7 @@ export function FortuneMachine({ freePromo = false }: { freePromo?: boolean }) {
                 <button
                   className="btn-jade flex-1 h-9 rounded-lg text-xs font-medium cursor-pointer active:scale-[0.98] flex items-center justify-center gap-1.5"
                   onClick={() => copyShareText(state.fortune, state.rarity)}
+                  aria-label={copied === "text" ? "Fortune text copied" : "Copy fortune text"}
                 >
                   <CopyIcon copied={copied === "text"} />
                   {copied === "text" ? "Copied!" : "Copy text"}
@@ -550,6 +551,7 @@ export function FortuneMachine({ freePromo = false }: { freePromo?: boolean }) {
                 <button
                   className="btn-jade flex-1 h-9 rounded-lg text-xs font-medium cursor-pointer active:scale-[0.98] flex items-center justify-center gap-1.5"
                   onClick={() => copyLink(state.fortune, state.rarity)}
+                  aria-label={copied === "link" ? "Link copied" : "Copy link"}
                 >
                   <LinkIcon copied={copied === "link"} />
                   {copied === "link" ? "Copied!" : "Copy link"}

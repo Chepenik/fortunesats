@@ -165,7 +165,7 @@ export function InitialsEditor() {
                 aria-describedby="initials-hint"
                 className="flex-1 bg-foreground/[0.04] border border-gold/10 rounded-md px-3 py-1.5
                            text-center text-sm font-mono uppercase tracking-widest text-foreground/80
-                           placeholder:text-gold/15 focus:outline-none focus:border-gold/25
+                           placeholder:text-gold/15 focus:outline-none focus:border-gold/50 focus-visible:ring-2 focus-visible:ring-gold/40
                            transition-colors"
               />
               <button
