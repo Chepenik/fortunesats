@@ -14,7 +14,7 @@ export function GoldDot() {
 
 export function OracleSpinner() {
   return (
-    <div className="relative h-10 w-10">
+    <div aria-hidden="true" className="relative h-10 w-10">
       <div className="absolute inset-0 rounded-full border border-gold/10" />
       <div className="absolute inset-0 rounded-full border border-transparent border-t-lacquer/50 animate-spin" />
       <div className="absolute inset-2 rounded-full bg-lacquer/[0.06] animate-glow-pulse" />
@@ -27,7 +27,7 @@ export function OracleSpinner() {
 
 export function CopyIcon({ copied }: { copied: boolean }) {
   return (
-    <span className="relative h-3 w-3">
+    <span aria-hidden="true" className="relative h-3 w-3">
       <span
         className={`absolute inset-0 transition-all duration-200 ${copied ? "scale-0 opacity-0" : "scale-100 opacity-100"}`}
       >
@@ -44,7 +44,7 @@ export function CopyIcon({ copied }: { copied: boolean }) {
 
 export function LinkIcon({ copied }: { copied: boolean }) {
   return (
-    <span className="relative h-3 w-3">
+    <span aria-hidden="true" className="relative h-3 w-3">
       <span
         className={`absolute inset-0 transition-all duration-200 ${copied ? "scale-0 opacity-0" : "scale-100 opacity-100"}`}
       >

@@ -29,6 +29,15 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Fortune Sats", item: "https://fortunesats.com" },
+    { "@type": "ListItem", position: 2, name: "Fortune Pack", item: "https://fortunesats.com/pack" },
+  ],
+};
+
 const packJsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -60,6 +69,10 @@ export default function PackPage() {
 
   return (
     <main className="relative flex-1 flex flex-col items-center justify-center px-6 py-12 overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(packJsonLd) }}
