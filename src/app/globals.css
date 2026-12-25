@@ -526,3 +526,17 @@
   100% { background-position: 0% 50%; }
 }
 
+
+/* ─── Reduced motion ─────────────────────────────────────── */
+/* Respect the OS-level preference (WCAG 2.3.3): stop looping decorative
+   animations (shimmer, glows, gradient borders, spinners) and transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
