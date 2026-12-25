@@ -705,7 +705,7 @@ export function FortunePack() {
                   placeholder="e.g. a1b2c3d4e5f6..."
                   spellCheck={false}
                   autoComplete="off"
-                  className="w-full h-10 px-3 rounded-lg bg-[#0c0a0e] border border-gold/10 focus:border-gold/30 focus:outline-none font-mono text-[11px] text-foreground/70 placeholder:text-gold/15 transition-colors"
+                  className="w-full h-10 px-3 rounded-lg bg-[#0c0a0e] border border-gold/10 focus:border-gold/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 font-mono text-[11px] text-foreground/70 placeholder:text-gold/15 transition-colors"
                 />
                 {txidError && (
                   <div className="space-y-1">
