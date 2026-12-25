@@ -8,6 +8,8 @@ const BASE = "https://fortunesats.com";
 // Fortune pages are statically generated from a fixed pool; use the date the
 // pool was last modified so crawlers don't re-index unchanged content daily.
 const FORTUNE_POOL_LAST_MODIFIED = new Date("2026-05-11");
+// Matches the "Last updated" date shown on /terms and /privacy.
+const LEGAL_LAST_MODIFIED = new Date("2026-12-24");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -22,6 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : []),
     { url: `${BASE}/support`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: `${BASE}/pack`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${BASE}/terms`, lastModified: LEGAL_LAST_MODIFIED, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${BASE}/privacy`, lastModified: LEGAL_LAST_MODIFIED, changeFrequency: "yearly", priority: 0.2 },
   ];
 
   const fortunePages: MetadataRoute.Sitemap = fortunes.map((f) => ({

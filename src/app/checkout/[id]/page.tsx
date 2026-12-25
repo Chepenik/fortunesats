@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCheckoutRecord } from "@/lib/strike";
+import { LegalLinks } from "@/components/legal-links";
 import { StrikeCheckoutClient } from "@/components/strike-checkout-client";
 
 export const metadata: Metadata = {
@@ -67,6 +68,7 @@ export default async function CheckoutPage({
             Scan with any Lightning wallet. Strike handles the invoice.
             The oracle unlocks your fortune after payment.
           </p>
+          <LegalLinks />
         </div>
       </div>
     </main>

@@ -6,6 +6,8 @@
  * understand how to interact with the FortuneSats API.
  */
 
+import { CONTACT_EMAIL } from "@/lib/contact";
+
 // Fully static: the spec has no request-dependent data, so Next.js
 // prerenders this at build time and Vercel serves it as an edge asset
 // — no function invocation per request.
@@ -22,6 +24,7 @@ export async function GET() {
       contact: {
         name: "FortuneSats",
         url: "https://fortunesats.com",
+        email: CONTACT_EMAIL,
       },
       license: {
         name: "MIT",
