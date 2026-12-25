@@ -1,3 +1,4 @@
+import { LegalLinks } from "@/components/legal-links";
 import { SupportView } from "@/components/support-view";
 import { serializeJsonLd } from "@/lib/og";
 
@@ -94,6 +95,7 @@ export default function SupportPage() {
               @ConorChepenik
             </a>
           </div>
+          <LegalLinks />
         </footer>
       </div>
     </main>

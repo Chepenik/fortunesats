@@ -5,6 +5,8 @@ import { GiftButton } from "@/components/gift-button";
 import { ActivityFeedLoader } from "@/components/activity-feed-loader";
 import { InitialsEditor } from "@/components/initials-editor";
 import { DragonLoader } from "@/components/dragon/DragonLoader";
+import { LegalLinks } from "@/components/legal-links";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { getFlags } from "@/lib/flags";
 import { FORTUNE_POOL_TOTAL, fortunes } from "@/lib/fortunes";
 import { encodeFortuneSlug, parseFortune } from "@/lib/og";
@@ -28,6 +30,7 @@ const jsonLd = {
       "@id": "https://fortunesats.com/#organization",
       name: "Fortune Sats",
       url: "https://fortunesats.com",
+      email: CONTACT_EMAIL,
       logo: {
         "@type": "ImageObject",
         url: "https://fortunesats.com/icon.svg",
@@ -221,6 +224,7 @@ export default function Home() {
                 </svg>
               </a>
             </div>
+            <LegalLinks />
           </div>
         </footer>
       </div>

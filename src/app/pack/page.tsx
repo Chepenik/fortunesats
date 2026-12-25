@@ -1,4 +1,5 @@
 import { FortunePack } from "@/components/fortune-pack";
+import { LegalLinks } from "@/components/legal-links";
 import { getFlags } from "@/lib/flags";
 import { config } from "@/lib/config";
 import { serializeJsonLd } from "@/lib/og";
@@ -142,6 +143,7 @@ export default function PackPage() {
               mempool.space
             </a>
           </p>
+          <LegalLinks />
         </footer>
       </div>
     </main>
