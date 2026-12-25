@@ -68,9 +68,10 @@ export function SupportView() {
           <button
             onClick={copyAddress}
             aria-label={copied ? "Bitcoin address copied" : "Copy Bitcoin address"}
+            aria-describedby="btc-address"
             className="w-full group relative flex items-center gap-2 px-4 py-3 rounded-xl border border-gold/[0.08] bg-background/60 hover:border-gold/15 hover:bg-gold/[0.02] transition-all cursor-pointer"
           >
-            <span aria-hidden="true" className="flex-1 text-[11px] font-mono text-muted-foreground/50 break-all text-left leading-relaxed">
+            <span id="btc-address" aria-hidden="true" className="flex-1 text-[11px] font-mono text-muted-foreground/50 break-all text-left leading-relaxed">
               {BTC_ADDRESS}
             </span>
             <span aria-hidden="true" className="shrink-0 text-gold/30 group-hover:text-gold/60 transition-colors">
